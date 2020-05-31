@@ -14,7 +14,13 @@ Logs are in :
 
 ### Setup
 
-Configure hibernate 
+```
+sudo wget "http://maven.xwiki.org/stable/xwiki-stable.list" -P /etc/apt/sources.list.d/
+wget -q "http://maven.xwiki.org/public.gpg" -O- | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install xwiki-tomcat9-mysql
+```
+__Configure hibernate__
 - cd /etc/xwiki
 - sudo vi hibernate.cfg.xml
 - Replace : `<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?useSSL=false</property>`
