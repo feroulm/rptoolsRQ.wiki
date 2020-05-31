@@ -2,10 +2,11 @@
 ## xwiki
 
 Stop & start : 
-
-`max@inyanga01:~$ sudo systemctl start tomcat9`
-`max@inyanga01:~$ sudo systemctl stop tomcat9`
-`max@inyanga01:~$ sudo systemctl status tomcat9`
+```
+max@inyanga01:~$ sudo systemctl start tomcat9
+max@inyanga01:~$ sudo systemctl stop tomcat9
+max@inyanga01:~$ sudo systemctl status tomcat9
+```
 
 ### Setup
 
