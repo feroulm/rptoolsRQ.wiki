@@ -12,7 +12,5 @@ max@inyanga01:~$ sudo systemctl status tomcat9
 
 Configure hibernate 
 - cd /etc/xwiki
-- Replace : 
-`<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?allowPublicKeyRetrieval=true&amp;useSSL=false</property>`
-- By : 
- `<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?allowPublicKeyRetrieval=true&amp;useSSL=false</property>`
+- Replace : `<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?useSSL=false</property>`
+- By :  `<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?**allowPublicKeyRetrieval=true&amp;**useSSL=false</property>`
