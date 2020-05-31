@@ -20,14 +20,14 @@ wget -q "http://maven.xwiki.org/public.gpg" -O- | sudo apt-key add -
 sudo apt-get update
 sudo apt-get install xwiki-tomcat9-mysql
 ```
+__Extend Memory Heap__
+
 __Configure hibernate__
+Otherwise you'll get the error : `Cannot create PoolableConnectionFactory (Public Key Retrieval is not allowed)`
 - cd /etc/xwiki
 - sudo vi hibernate.cfg.xml
 - Replace : `<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?useSSL=false</property>`
 - By :  `<property name="hibernate.connection.url">jdbc:mysql://localhost/xwiki?allowPublicKeyRetrieval=true&amp;useSSL=false</property>`
-
-Otherwise you'll get the error : `Cannot create PoolableConnectionFactory (Public Key Retrieval is not allowed)`
-
 
 ### Simpleproxy
 
