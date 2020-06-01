@@ -4,7 +4,7 @@ Welcome to the rptoolsRQ wiki!
 - Lorsque qu'on installe via le gestionnaire de ressource, Maptool les ajoute par defaut dans C:\Users\maxime.feroul\.maptool-rptools\resource
 - Il faut les recentraliser dans C:\Users\maxime.feroul\Documents\GraphicStuff\01_Cartographie, 02_Token ou 03_Divers
 
-Resoures déjà prises en comptes :
+Ressources déjà prises en comptes :
 - Devin Night's Tokens
 - Encounter Maps
 - Torstan's Basic Map Set
