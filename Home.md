@@ -8,6 +8,7 @@ Resoures déjà prises en comptes :
 - Devin Night's Tokens
 - Encounter Maps
 - Torstan's Basic Map Set
+- Phergus Markers
 - Default
 
 ## IT infra & Env
