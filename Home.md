@@ -4,6 +4,9 @@ Welcome to the rptoolsRQ wiki!
 - Lorsque qu'on installe via le gestionnaire de ressource, Maptool les ajoute par defaut dans C:\Users\maxime.feroul\.maptool-rptools\resource
 - Il faut les recentraliser dans C:\Users\maxime.feroul\Documents\GraphicStuff\01_Cartographie, 02_Token ou 03_Divers
 
+Resoures déjà prises en comptes :
+- Devin Night's Tokens
+
 ## IT infra & Env
 * [Inyanga01 Server](Inyanga01---Server) : linode server used to host the Rq wiki and to be used as a proxy to my internal maptool servr
 
