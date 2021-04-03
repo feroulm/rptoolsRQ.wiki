@@ -4,6 +4,26 @@ _Example de code / pratique_
 
 ## Exemple de code
 
+### Set value within a JSON Object
+Object : `Locations:{"HD":{"LocationHas":1, "LocationCurr":1}, "MB":{"LocationHas":1, "LocationCurr":1}}`
+
+```
+[h:locList = json.fields(Locations)]
+[h,foreach(locName, locList),CODE:
+{
+    <!--Get the nested object for whatever is currently locName-->
+    [tmpLocObject = json.get(Locations, locName)]
+
+    <!--Get LocationHas from the nested object-->
+    [tmpLocHas = json.get(tmpLocObject, "LocationHas")]
+ 
+    <!--Set LocationCurr in the nested object to the value you just retrieved-->
+    [modLocObject = json.set(tmpLocObject, "LocationCurr", tmpLocHas)]
+
+    <!--Now update the Locations property with the new object-->
+    [Locations = json.set(Locations, locName, modLocObject)]
+}]
+```
 ### Dialog for editing a json array
 ```
 <!-- Im assuming the combatSkillList is a json object -->
