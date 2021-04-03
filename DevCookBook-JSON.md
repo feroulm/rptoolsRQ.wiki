@@ -3,8 +3,40 @@ _Example de code / pratique_
 * https://wiki.rptools.info/index.php/Using_JSON_Datatypes_in_Macros
 
 ## Exemple de code
-src : https://forums.rptools.net/viewtopic.php?t=12481
 
+### Dialog for editing a json array
+```
+<!-- Im assuming the combatSkillList is a json object -->
+[H: propList = ""]
+[h: inputStr = "tip|Enter your skill levels||LABEL|SPAN=TRUE"]
+[h, foreach(skillName, combatSkillList), CODE:{
+   <!-- make sure your skill name has a valid variable format -->
+   [H: prop = "input." + replace(lower(skillName),"[^a-zA-Z0-1_.]","")]
+   <!-- save the variable name for later use -->
+   [H: propList = json.set(propList,prop,skillName)]
+   [H: value = json.get(combatSkillList,skillName)]
+   [h: inputStr = json.append(inputStr, strformat("%{prop}|%{value}|%{skillName}|Text")]
+}]
+
+<!-- get user input -->
+[H: abort(input(json.toList(inputStr,"##")))]
+
+<!-- validate and set new values -->
+[H: updatedSkills = "{}"]
+[H, foreach(prop,propList), code: {
+   [H: skillName = json.get(propList,prop)]
+   [H: value = eval(prop)]
+   <!-- validate value -->
+   [H, if(json.isEmpty(value)): value = 0]
+   [H, if(! isNumber(value)): value = 0]
+   <!-- set new value -->
+   [H: updatedSkills = json.set(updatedSkills,skillName,value)]
+}]
+
+[H: combatSkillList = updatedSkills] 
+```
+### Various functions
+src : https://forums.rptools.net/viewtopic.php?t=12481
 ```
 <!-- json functions -->
 [H: json.object1 = json.set("", 'first', 1, 'second', 2, 'third', 3)]
