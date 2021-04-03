@@ -4,6 +4,36 @@ _Example de code / pratique_
 
 ## Exemple de code
 
+### Show two skill value in humanSheet
+Json Structure : `{"acrobatie":{"cur":56, "orig":24"},"eloquence":{"cur":45, "orig":14"}}`
+
+```
+h: id = macro.args]
+[r, if(listCount(id)!=1), code: {};{
+<table>
+  <tr class="WeaponName">
+      <th>
+        Advanced Skill
+      </th>
+    <th>Current</th>
+    <th>Orig</th>
+  </tr>
+  [h: class = "oddRow"]
+  [h: aSkills = getProperty("advSkills", id)]
+  [foreach(skill, aSkills, ""), code: {
+  	[h: skillValues = json.get(aSkills,skill)]
+    <tr class="[r:class]">
+      <th>
+        [r: skill]
+      </th>
+      <td>[r: json.get(skillValues,"cur")]</td>
+      <td>[r: json.get(skillValues,"orig")]</td>
+    </tr>
+    [h: class = if(class=="oddRow", "evenRow", "oddRow")]
+  }]
+</table>
+}]
+```
 ### Set value within a JSON Object
 Object : `Locations:{"HD":{"LocationHas":1, "LocationCurr":1}, "MB":{"LocationHas":1, "LocationCurr":1}}`
 
