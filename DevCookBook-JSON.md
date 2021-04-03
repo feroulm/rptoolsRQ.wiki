@@ -1,5 +1,6 @@
 _Example de code / pratique_
 ## Utilisation des structures JSON 
+* https://wiki.rptools.info/index.php/Using_JSON_Datatypes_in_Macros
 
 ## Exemple de code
 src : https://forums.rptools.net/viewtopic.php?t=12481
