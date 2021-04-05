@@ -49,28 +49,28 @@ Call from a form  : (param as a json object)
 [r: inc = json.get(arguments, "inc")]
 ```
 
-Call from a mcaro with a json object : prepare your json first
+Call from a macro with a json object : prepare your json first
 ```
 [h:skillVariables = json.set("{}", "statName", statName, "skillLevel", skillLevel)]
 [h,macro("yourmacro@this"): skillVariables ]
+```
 
 ### Event Handler
 
 #### Show an input to cancel a move to next token
 
 ```
-`[h: "<!-- onInitiativeChangeRequest -->"]`
-`[h: jsonArgs = macro.args]`
-`[h: oldInfo = json.get(jsonArgs, "old")]`
-`[h: oldToken = json.get(oldInfo, "token")]`
-`<!-- check activeTurn of old token to confirm is has taken an action before moving to next -->`
-`[h: currentCombatStatus = getProperty("combatStatus",oldToken)]`
-`[h, if(json.get(currentCombatStatus, "activeTurn")), code:{`
-    `[h: input("junkVar|You have to select an action before switching to next token.|ignored|LABEL|SPAN=true")]`
-    `[r: init.denyChange = 1]`
-    `<!-- Refresh  Action Window for old token -->`
-    `[r: macroParam = json.set("{}", "id", oldToken,"msg",)]`
-    `[r, macro("openCombatAction@Lib:RQII"): macroParam]`
-`}]`
-
+[h: "<!-- onInitiativeChangeRequest -->"]
+[h: jsonArgs = macro.args]
+[h: oldInfo = json.get(jsonArgs, "old")]
+[h: oldToken = json.get(oldInfo, "token")]
+<!-- check activeTurn of old token to confirm is has taken an action before moving to next -->
+[h: currentCombatStatus = getProperty("combatStatus",oldToken)]
+[h, if(json.get(currentCombatStatus, "activeTurn")), code:{
+    [h: input("junkVar|You have to select an action before switching to next token.|ignored|LABEL|SPAN=true")]
+    [r: init.denyChange = 1]
+    <!-- Refresh  Action Window for old token -->
+    [r: macroParam = json.set("{}", "id", oldToken,"msg",)]
+    [r, macro("openCombatAction@Lib:RQII"): macroParam]
+}]
 ```
