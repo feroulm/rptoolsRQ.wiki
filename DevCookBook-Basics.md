@@ -72,4 +72,5 @@ h: "<!-- onInitiativeChangeRequest -->"]
     [r: macroParam = json.set("{}", "id", oldToken,"msg",)]
     [r, macro("openCombatAction@Lib:RQII"): macroParam]
 }]
+
 ```
