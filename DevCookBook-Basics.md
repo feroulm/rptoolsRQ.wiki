@@ -11,11 +11,22 @@ TO-BE investigated : Following Nested condition seems to produces error :
 * `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))`
 
 ### Macro with param
+```
+<!-- call another macro, no parameters -->
+[macro("macroName@lib:token"): ""]
+
+<!-- call another macro, give parameters -->
+[macro("macroName@lib:token"): json.append("","arg1","arg2")]
+
+<!-- get return value after calling macro -->
+[H: returnVal = macro.return]
+```
 
 Call from a macro : (param is a string with the format of a property list)
-`[h,macro("getWeapon@this"): "weaponNb="+weapon+"; tokId="+id] `
-
-Read : 
+```
+[h,macro("getWeapon@this"): "weaponNb="+weapon+"; tokId="+id]
+```
+* Read : 
 ```
 [h: num = getStrProp(macro.args, "weaponNb")]
 [h: id = getStrProp(macro.args, "tokId")]
@@ -31,7 +42,7 @@ Call from a form  : (param as a json object)
         <input type="submit" name="edit_btn" value="delay">
 </form>
 ```
-Read : 
+* Read : 
 ```
 [h: arguments = macro.args] 
 [h: id = json.get(arguments, "id")]
