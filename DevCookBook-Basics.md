@@ -5,4 +5,18 @@
 
 ### Conditions
 
-* [if (! ), code: { }
+* [if (condition), code: { }
+
+TO-BE investigated : Following Nested condition seems to produces error : 
+* `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))`
+
+### Macro with param
+
+Call :
+* `[h,macro("getWeapon@this"): "weaponNb="+weapon+"; tokId="+id] `
+
+Read : 
+```
+[h: num = getStrProp(macro.args, "weaponNb")]
+[h: id = getStrProp(macro.args, "tokId")]
+```
