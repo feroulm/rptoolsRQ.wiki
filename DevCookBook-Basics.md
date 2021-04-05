@@ -48,3 +48,8 @@ Call from a form  : (param as a json object)
 [h: id = json.get(arguments, "id")]
 [r: inc = json.get(arguments, "inc")]
 ```
+
+Call from a mcaro with a json object : prepare your json first
+```
+[h:skillVariables = json.set("{}", "statName", statName, "skillLevel", skillLevel)]
+[h,macro("yourmacro@this"): skillVariables ]
