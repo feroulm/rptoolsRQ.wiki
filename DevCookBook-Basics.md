@@ -12,11 +12,28 @@ TO-BE investigated : Following Nested condition seems to produces error :
 
 ### Macro with param
 
-Call :
-* `[h,macro("getWeapon@this"): "weaponNb="+weapon+"; tokId="+id] `
+Call from a macro : (param is a string with the format of a property list)
+`[h,macro("getWeapon@this"): "weaponNb="+weapon+"; tokId="+id] `
 
 Read : 
 ```
 [h: num = getStrProp(macro.args, "weaponNb")]
 [h: id = getStrProp(macro.args, "tokId")]
+```
+
+Call from a form  : (param as a json object)
+
+```
+[h: linkUpdateCombat = macroLinkText("updateCombat@Lib:RQII", "all")]
+<form action="[r:linkUpdateCombat]" method="json">
+        <input type="hidden" name="id" value="[r:tokenId]">
+        <input type="hidden" name="inc" value="delay">
+        <input type="submit" name="edit_btn" value="delay">
+</form>
+```
+Read : 
+```
+[h: arguments = macro.args] 
+[h: id = json.get(arguments, "id")]
+[r: inc = json.get(arguments, "inc")]
 ```
