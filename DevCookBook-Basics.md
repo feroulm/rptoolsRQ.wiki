@@ -3,12 +3,21 @@
 * _For html use_ : `<!-- code -->`
 * _Quote and apostrophe_ : Replace the apostrophe with the HTML character code for the single quote: &#39;
 
+### Nested Code
+* Only two level are supported
+* Son when using frame , it is a firsrt level, it means i can only one if or foreach block but no more inside.
+* Then call sub-macro, using UDF function (cf openCombatActions) for example.
 ### Conditions
 
-* [if (condition), code: { }
-
-TO-BE investigated : Following Nested condition seems to produces error : 
-* `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))`
+* Two kind of if : 
+ * normal : `if(condition, trueExpr, falseExpr)`
+ * if (roll option) : 
+```
+[if(condition): true_body]
+[if(condition): true_body; false_body]
+```
+* Be careful the if (roll option) has a constraint regarding nested condition : 
+  * `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))` will not work, in that case use the "normal" if.
 
 ### Macro with param
 ```
