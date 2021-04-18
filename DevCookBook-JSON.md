@@ -4,6 +4,35 @@ _Example de code / pratique_
 
 ## Exemple de code
 
+### Play with JSON path
+
+```
+{
+    "totMP":{
+	   "Base": 2,
+       "Current": 2,
+	},
+    "fullPOW":[18,17],
+    "dedPOW": 1,
+    "artefacts": {
+        "src1": {
+            "base": 10,
+            "current": 10,
+            "name": "crystal of the dead"
+        },
+        "src2": {
+            "base": 5,
+            "current": 5,
+            "name": "moon relic"
+        }
+    }
+}
+```
+```
+Full POW : [r: json.path.read(magicPoint,"fullPOW.[0]")]<br>
+Base for SRC1 : [r: json.path.read(magicPoint,"artefacts.src1.base")]<br>
+Arryy of current value for src1 & src2 : [r: json.path.read(magicPoint,"artefacts.*.current")]<br>
+```
 ### Show two skill value in humanSheet
 Json Structure : `{"acrobatie":{"cur":56, "orig":24"},"eloquence":{"cur":45, "orig":14"}}`
 
