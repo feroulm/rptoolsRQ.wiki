@@ -1,4 +1,4 @@
-### Create a varible with the same name as the properties
+### Create a variable with the same name as the properties
 
 ```
 [h: combatStatus = getProperty("combatStatus",tokenId)]
