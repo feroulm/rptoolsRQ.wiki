@@ -38,3 +38,19 @@ The reason for so many macro is overcome more easily of the nested code limit
 - usually one macro just to create the dialog window - openMyForm
 - the a macro to design the form - editMyForm
 . then a macro to process the form - updateMyForm
+
+### get token info on a map
+
+more conditions : https://wiki.rptools.info/index.php/getTokenNames
+
+Get name of selected token on _Spirit_Lib map:
+```
+[h: cond = '{ selected:1, mapName:"_Spirit_Lib" }']
+[h: names = getTokenNames("json", cond)]
+```
+
+Find and return a JSON Array containing all NPC tokens' names that are within 2 squares or hexes, except Dead token.
+```
+[h: cond = '{ range: {upto:2, distancePerCell:0}, npc:1, unsetStates:["Dead"] }']
+[h: names = getTokenNames("json", cond)]
+```
