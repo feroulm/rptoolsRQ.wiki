@@ -46,11 +46,11 @@ more conditions : https://wiki.rptools.info/index.php/getTokenNames
 Get name of selected token on _Spirit_Lib map:
 ```
 [h: cond = '{ selected:1, mapName:"_Spirit_Lib" }']
-[h: names = getTokenNames("json", cond)]
+[r: names = getTokenNames("json", cond)]
 ```
 
 Find and return a JSON Array containing all NPC tokens' names that are within 2 squares or hexes, except Dead token.
 ```
 [h: cond = '{ range: {upto:2, distancePerCell:0}, npc:1, unsetStates:["Dead"] }']
-[h: names = getTokenNames("json", cond)]
+[r: names = getTokenNames("json", cond)]
 ```
