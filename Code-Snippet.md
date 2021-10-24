@@ -14,6 +14,35 @@
 [h, if(json.isEmpty(newGrimoire) == 0) : spellValues = json.set(spellValues,"grimoire",newGrimoire)]
 ```
 
+Warning if the object is not a json, json empty will still return empty. 
+
+```
+[h: arguments = macro.args] 
+[h: tokenId = json.get(arguments, "tokenId")]
+[h: tokenMap = json.get(arguments, "tokenMap")]
+
+[h: msg1 = ""]
+[h: msg2 = ""]
+[h: msg3 = ""]
+[h: param1 = ""]
+[h: param2 = ""]
+
+[h, if(json.isEmpty(arguments)): msg1 = "no argument, json is empty "]
+
+[h, if(json.isEmpty(tokenId) == 0): msg2 = "tokenId is Json empty "; param1 = tokenId]
+
+[h, if(tokenId == ""): msg2 = "tokenId is empty "; param1 = "tokenId = "+tokenId+"<br>"]
+
+[h, if(json.isEmpty(tokenMap) == 0): msg3 = "tokenMap is Json empty "; param2 = tokenMap]
+
+[h, if(tokenMap == ""): msg1 = "tokenMap is empty"; param2 = "tokenMap = "+tokenMap+"<br>"]
+
+[h: msg = msg1 + ", " + msg2 + ", " + msg3]
+[h: param = param1 + " " + param2]
+
+[h:macro.return=msg +"<br>"+param]
+```
+
 ### Get tokenID from a param or use selected Token
 Useful to open a window either from the token itself or through anther window using the tokenID.
 
