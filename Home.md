@@ -50,5 +50,5 @@ graph TD
 ```
 
 ![mermaid convention flow](/assets/mermaidConvention01.png)
-[[/images/assets/mermaidConvention01.png]]
+[[/assets/mermaidConvention01.png]]
 
