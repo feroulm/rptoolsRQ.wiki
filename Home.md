@@ -28,3 +28,25 @@ Principle to proxy from Inyanga01 to internal GM workstation :
 Then on Inyanga : 
 - Add fw rule : ufw allow 51235/tcp
 - Start proxy : sudo systemctl start simpleproxy
+
+## Dev convention
+
+* Data model is described
+
+### Mermaid diag
+* Macro flow are described using mermaid diagram (https://mermaid-js.github.io/mermaid-live-editor/) with the following convention
+
+```
+Logic - Mermaid Diagram
+graph TD
+    A1[macro dialog box] -->|param or info| B1(macro)
+    B1 -->|info| C1[/form/]
+    B1 -->|info| C2>macro link]
+    C1 -->|param|D1(macro)
+    C2 -->|param|D2(macro)
+    D1 & D2 -->|default|Z1
+    D2 -->|param|E2[[function]]
+	Z1(macro dialog box - callback)
+```
+
+![mermaid Convention](../../assets/doc/mermaidConvention01.png?raw=true)
