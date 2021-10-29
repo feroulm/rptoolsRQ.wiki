@@ -49,4 +49,4 @@ graph TD
 	Z1(macro dialog box - callback)
 ```
 
-![mermaid Convention](../../assets/doc/mermaidConvention01.png?raw=true)
+![mermaid Convention](../assets/doc/mermaidConvention01.png?raw=true)
