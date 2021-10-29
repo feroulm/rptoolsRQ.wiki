@@ -48,7 +48,5 @@ graph TD
     D2 -->|param|E2[[function]]
 	Z1(macro dialog box - callback)
 ```
-
-![mermaid convention flow](/assets/mermaidConvention01.png)
 [[/assets/mermaidConvention01.png]]
 
