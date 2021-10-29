@@ -1,5 +1,10 @@
 Welcome to the rptoolsRQ wiki!
 
+## Usage de maptool pendant le jeu
+Documenté dans le xwiki, ce wiki ne documente que ce qui concerne le dev des outils.
+
+- Usage Maptool : https://www.inyanga.me/xwiki/bin/view/Rq/MapTool/
+- Combat : https://www.inyanga.me/xwiki/bin/view/Rq/MapTool/MaptoolCombat/
 ## Gestion des tokens
 - Lorsque qu'on installe via le gestionnaire de ressource, Maptool les ajoute par defaut dans C:\Users\maxime.feroul\.maptool-rptools\resource
 - Il faut les recentraliser dans C:\Users\maxime.feroul\Documents\GraphicStuff\01_Cartographie, 02_Token ou 03_Divers
