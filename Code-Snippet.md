@@ -4,6 +4,13 @@
   [h: res = input("junk|This will reset all CA value, cycle & mr Nb and reroll initiative. Are you sure?  Click OK to confirm.|ignored|LABEL|SPAN=true")]
   [h: abort(res)]
 ```
+### Abort a macro with a message
+Use assert, abort(0) is to abort silently with no message.
+```
+[h: msgAbovePool = strformat("You cannot regain more pts than %{origTmp} , otherwise you go beyond the original pool...nice try :)")]
+
+[h: assert((newPoolPts >= 0),msgPoolEmpty,0)]
+```
 ### Test for empty / null value
 
 ```
