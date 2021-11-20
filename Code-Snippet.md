@@ -5,7 +5,7 @@
   [h: abort(res)]
 ```
 ### Abort a macro with a message
-Use assert, abort(0) is to abort silently with no message.
+Use assert, abort(0) is to abort silently with no message. Abort is done if the assert condition is false.
 ```
 [h: msgAbovePool = strformat("You cannot regain more pts than %{origTmp} , otherwise you go beyond the original pool...nice try :)")]
 
