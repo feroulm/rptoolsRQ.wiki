@@ -32,6 +32,8 @@ Then on Inyanga :
 ## Dev convention
 
 * Data model is described
+### Notepad++ ###
+Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
 
 ### Mermaid diag
 * Macro flow are described using mermaid diagram (https://mermaid-js.github.io/mermaid-live-editor/) with the following convention
