@@ -47,6 +47,7 @@ Note : MapTool Behavior
 - this the model is new but the modelProperty in the token is not updated
 - the current version (and its history) is documented in the md file describing the model.
   - i.e cf dataModel/RQ_Human.md
+  - current version is added as default value in the property file : i.e modelversion:v1.0.1 (it will be used for new token but it will not change existing value in exsiting token)
 
 ### Notepad++ ###
 Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
