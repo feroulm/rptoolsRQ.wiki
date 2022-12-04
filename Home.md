@@ -32,10 +32,16 @@ Then on Inyanga :
 ## Dev convention
 
 ### Data model
-* Data model is described
+Each model is described with two files, using the same name as the token type that is defined in Campain Properties in Maptool (example with RQ_Human)
+  - dataModel/RQ_human.md : description of the model & versionning follow-up
+  - dataModel/RQ_Human.rqm : the last version of the model itself. To be copied in Maptool (don't forget to use the apply button !)
+
+(!) Each time a properties is modified don't forget to update : 
+  - libRQII/tokenPropertyManagement/initToken.rqm : re-open the issue #38
+
 
 Versioning
-- followed using a tokenPropertie : modelVersion
+- managed using a tokenPropertie : modelVersion
 - MajorVersion : 
   - each time a propertie is removed
   - each time the data model of an existing propertie is changed and require migration
