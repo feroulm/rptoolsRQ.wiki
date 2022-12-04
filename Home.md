@@ -5,6 +5,14 @@ Documenté dans le xwiki, ce wiki ne documente que ce qui concerne le dev des ou
 
 - Usage Maptool : https://www.inyanga.me/xwiki/bin/view/Rq/MapTool/
 - Combat : https://www.inyanga.me/xwiki/bin/view/Rq/MapTool/MaptoolCombat/
+
+## Project & tasks management
+- Dev activities are followed using issues & project management card in GIT
+  - enhancement, bug, etc.
+- Tasks related to the content management are managed in xwiki using the TO_DO tags in page comments
+  - cf xWiki : 
+  - some migration tasks related to change in the model can be followed in GIT.
+
 ## Gestion des tokens
 - Lorsque qu'on installe via le gestionnaire de ressource, Maptool les ajoute par defaut dans C:\Users\maxime.feroul\.maptool-rptools\resource
 - Il faut les recentraliser dans C:\Users\maxime.feroul\Documents\GraphicStuff\01_Cartographie, 02_Token ou 03_Divers
