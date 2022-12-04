@@ -29,31 +29,7 @@ Then on Inyanga :
 - Add fw rule : ufw allow 51235/tcp
 - Start proxy : sudo systemctl start simpleproxy
 
-## Dev convention
-
-### Data model
-Each model is described with two files, using the same name as the token type that is defined in Campain Properties in Maptool (example with RQ_Human)
-  - dataModel/RQ_human.md : description of the model & versionning follow-up
-  - dataModel/RQ_Human.rqm : the last version of the model itself. To be copied in Maptool (don't forget to use the apply button !)
-
-(!) Each time a properties is modified don't forget to update : 
-  - libRQII/tokenPropertyManagement/initToken.rqm : re-open the issue #38
-
-
-Versioning
-- managed using a tokenPropertie : modelVersion
-- MajorVersion : 
-  - each time a propertie is removed
-  - each time the data model of an existing propertie is changed and require migration
-- Minor Version : 
-  - each time a propertie is added
-
-Note : MapTool Behavior
-- each time a property is added, it will be added automatically to all existing token
-- this the model is new but the modelProperty in the token is not updated
-- the current version (and its history) is documented in the md file describing the model.
-  - i.e cf dataModel/RQ_Human.md
-  - current version is added as default value in the property file : i.e modelversion:v1.0.1 (it will be used for new token but it will not change existing value in exsiting token)
+## Dev convention & tools
 
 ### Notepad++ ###
 Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
