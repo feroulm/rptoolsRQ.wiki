@@ -37,15 +37,16 @@ Then on Inyanga :
 Versioning
 - followed using a tokenPropertie : modelVersion
 - MajorVersion : 
- - each time a propertie is removed
- - each time the data model of an existing propertie is changed and require migration
+  - each time a propertie is removed
+  - each time the data model of an existing propertie is changed and require migration
 - Minor Version : 
- - each time a propertie is added
+  - each time a propertie is added
 
 Note : MapTool Behavior
 - each time a property is added, it will be added automatically to all existing token
 - this the model is new but the modelProperty in the token is not updated
-- to know the current version of the model, the ref is the git version.
+- the current version (and its history) is documented in the md file describing the model.
+  - i.e cf dataModel/RQ_Human.md
 
 ### Notepad++ ###
 Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
