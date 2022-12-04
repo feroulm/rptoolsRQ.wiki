@@ -31,7 +31,22 @@ Then on Inyanga :
 
 ## Dev convention
 
+### Data model
 * Data model is described
+
+Versioning
+- followed using a tokenPropertie : modelVersion
+- MajorVersion : 
+ - each time a propertie is removed
+ - each time the data model of an existing propertie is changed and require migration
+- Minor Version : 
+ - each time a propertie is added
+
+Note : MapTool Behavior
+- each time a property is added, it will be added automatically to all existing token
+- this the model is new but the modelProperty in the token is not updated
+- to know the current version of the model, the ref is the git version.
+
 ### Notepad++ ###
 Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
 
