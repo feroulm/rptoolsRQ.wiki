@@ -39,6 +39,13 @@ Then on Inyanga :
 
 ## Dev convention & tools
 
+### Macro ###
+- Macro code is put in an .rqm file in order to be versionned.
+- folder path is based on the tokenLib name (i.e libRQII) or the macro visible Window (global, campaign or GM) and the macro Group Name
+- Macro short desc & usage is describe in the tooltip section when editing the macro in Maptool
+- a documentation (macroName + tooltip) can be generated and exported to xwiki using the macro *libRQII/xDocumentation/openListTokenMacro*
+  - xwiki page is : https://www.inyanga.me/xwiki/bin/view/Rq/MapTool/RptoolMacroList/
+
 ### Notepad++ ###
 Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
 
