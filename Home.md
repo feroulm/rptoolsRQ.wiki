@@ -45,6 +45,10 @@ Then on Inyanga :
 - Macro short desc & usage is describe in the tooltip section when editing the macro in Maptool
 - a documentation (macroName + tooltip) can be generated and exported to xwiki using the macro *libRQII/xDocumentation/openListTokenMacro*
   - xwiki page is : https://www.inyanga.me/xwiki/bin/view/Rq/MapTool/RptoolMacroList/
+#### Archiving Macro
+- Macros that are no longuer needed are archived in git and removed from Maptool
+- This is done using git mv
+  - ex. for a folder : git mv libRQII/monsterSheet/ zArchive/libRQII/
 
 ### Notepad++ ###
 Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
