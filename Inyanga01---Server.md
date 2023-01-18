@@ -29,6 +29,28 @@ Disable comment and history for user
   #set ($displayShortcuts = false)
 #end
 ```
+
+Disable last modification header
+- edit /usr/lib/xwiki/skins/flamingo/contentheader.vm
+- commenter la section suivante , rappel pour commenter un bloc on utilis #* et *#
+```
+#*
+    #if (!$doc.isNew())
+      <div class="xdocLastModification">
+        #if (!$doc.isMostRecent())
+          $services.localization.render(
+            'core.document.modificationWithVersion',
+            ["<a href='$tdoc.getURL('view', ""rev=$tdoc.version"")'>$tdoc.version</a>",
+            $xwiki.getUserName($tdoc.author),
+            $xwiki.formatDate($tdoc.date)
+          ])
+        #else
+          $services.localization.render('core.footer.modification', [$xwiki.getUserName($tdoc.author), $xwiki.formatDate($tdoc.date)])
+        #end
+      </div>
+    #end
+*#
+```
 ### Setup
 
 ```
