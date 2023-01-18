@@ -16,6 +16,19 @@ Principaux folder /files
 - Fichier de conf  : /etc/xwiki/xwiki.cfg
 - Données xwiki (pièces jointe) *à confirmer* : /var/lib/xwiki/data
 
+### Customization
+
+Disable comment and history for user
+
+- edit /usr/lib/xwiki/templates/layoutExtraVars.vm
+```
+#if (!$hasAdmin)
+  ## Hide tabs
+  #set($displayDocExtra = false)
+  ## Hide viewer shortcuts in the menu
+  #set ($displayShortcuts = false)
+#end
+```
 ### Setup
 
 ```
