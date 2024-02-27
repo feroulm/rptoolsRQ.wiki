@@ -172,3 +172,39 @@ sudo apt-get install fail2ban
 Suivre le tuto : https://www.digitalocean.com/community/tutorials/how-to-set-up-an-openvpn-server-on-ubuntu-18-04
 - archivé dans : C:\Users\maxime.feroul\Documents\PersoStuff\linodeServer\SetUpOpenVPN_Ubuntu18.04.pdf
 
+En cas d'expiration de la ca, il faut refaire le process ;)
+
+Check de la date du cert de la ca : 
+```
+openssl x509 -noout -text -in ca.crt`
+```
+
+
+Synthèse des step : 
+```
+cd /etc/openvpn/easyrsa
+./easyrsa gen-req server nopass
+cp pki/private/server.key /etc/openvpn/
+./easyrsa import-req pki/reqs/server.req
+./easyrsa import-req pki/reqs/server.req server
+./easyrsa sign-req server server
+cp pki/issued/server.crt /etc/openvpn/
+cp pki/ca.crt /etc/openvpn/
+./easyrsa gen-dh
+openvpn --genkey --secret ta.key
+cp ta.key /etc/openvpn/
+cp pki/dh.pem /etc/openvpn/
+./easyrsa gen-req client1 nopass
+cp pki/private/client1.key /home/max/client-configs/keys/
+./easyrsa sign-req client client1
+cp pki/issued/client1.crt /home/max/client-configs/keys/
+cp ta.key /home/max/client-configs/keys/
+cp pki/ca.crt /home/max/client-configs/keys/
+```
+
+Puis refaire la config openvpn : 
+```
+cd /home/max/client-configs/
+./make_config.sh client1
+```
+Et copier le fichier de conf (/home/max/client-configs/client1.ovpn) sur la workstation pour le charger dans le client openvpn
