@@ -169,6 +169,14 @@ __Other tools__ :
 sudo apt-get install fail2ban
 
 ## Openvpn
+
+Stop & Start : 
+```
+systemctl stop openvpn@server
+systemctl start openvpn@server
+systemctl status openvpn@server
+```
+
 Suivre le tuto : https://www.digitalocean.com/community/tutorials/how-to-set-up-an-openvpn-server-on-ubuntu-18-04
 - archivé dans : C:\Users\maxime.feroul\Documents\PersoStuff\linodeServer\SetUpOpenVPN_Ubuntu18.04.pdf
 
@@ -208,3 +216,5 @@ cd /home/max/client-configs/
 ./make_config.sh client1
 ```
 Et copier le fichier de conf (/home/max/client-configs/client1.ovpn) sur la workstation pour le charger dans le client openvpn
+
+Faire un restart du service openvpn.
