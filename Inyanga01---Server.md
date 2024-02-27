@@ -218,3 +218,16 @@ cd /home/max/client-configs/
 Et copier le fichier de conf (/home/max/client-configs/client1.ovpn) sur la workstation pour le charger dans le client openvpn
 
 Faire un restart du service openvpn.
+
+## Debug client maptool
+
+1) Verifier que _inyanga01 _arrive bien à joindre le GM Host
+```
+tcptraceroute <ip interne vpn GM Host> 51235
+```
+Si echec, vérifer que la regle parefeu windows est en place sur le GM Host.
+
+2) vérifier que les cnx du client maptool arrive bien sur inyanga01
+```
+tcpdump -i any port 51235 -n
+```
