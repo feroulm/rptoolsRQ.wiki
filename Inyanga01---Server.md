@@ -173,12 +173,12 @@ Suivre le tuto : https://www.digitalocean.com/community/tutorials/how-to-set-up-
 - archivé dans : C:\Users\maxime.feroul\Documents\PersoStuff\linodeServer\SetUpOpenVPN_Ubuntu18.04.pdf
 
 En cas d'expiration de la ca, il faut refaire le process ;)
+- Repondre _inyanga01 _pour le CN de chaque cert (ca, server et client1).
 
 Check de la date du cert de la ca : 
 ```
 openssl x509 -noout -text -in ca.crt`
 ```
-
 
 Synthèse des step : 
 ```
