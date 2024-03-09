@@ -19,6 +19,7 @@
 * Be careful the if (roll option) has a constraint regarding nested condition : 
   * `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))` will not work, in that case use the "normal" if.
 
+Condition operator are defined here : https://wiki.rptools.info/index.php/Macros:Branching_and_Looping
 ### Macro with param
 ```
 <!-- call another macro, no parameters -->
