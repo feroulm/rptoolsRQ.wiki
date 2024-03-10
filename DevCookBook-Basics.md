@@ -21,6 +21,10 @@
 
 Condition operator are defined here : https://wiki.rptools.info/index.php/Macros:Branching_and_Looping
 ### Macro with param
+
+_Reminder _: you can erefence a macro on different location : 
+* `macro@campaign, macro@GM, macro@lib:<libName>, macro@TOKEN (the currently impersonated token)`
+* more info : https://wiki.rptools.info/index.php/macro_(roll_option)
 ```
 <!-- call another macro, no parameters -->
 [macro("macroName@lib:token"): ""]
