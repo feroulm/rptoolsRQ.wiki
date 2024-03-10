@@ -90,3 +90,13 @@ Find and return a JSON Array containing all NPC tokens' names that are within 2 
 [h: cond = '{ range: {upto:2, distancePerCell:0}, npc:1, unsetStates:["Dead"] }']
 [r: names = getTokenNames("json", cond)]
 ```
+### Execute a macro on both GM and connected Player
+Example, we want to reopen / refresh the combat action window on all Player & GM screen.
+
+```
+[h: macroParam = json.set("{}", "tokenId", newToken)]
+    [h: lnkTxt = macroLinktext("openCombatAction@Lib:RQII", "all",macroParam)]
+    [h: broadcast(execLink(lnkTxt,0,"all"))]
+```
+
+(!) : the _execLink _must have a target (in our exemple it set to "all", otherwise by default it is executed only loccaly : cf https://wiki.rptools.info/index.php/execLink
