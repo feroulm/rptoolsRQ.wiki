@@ -90,4 +90,4 @@ Call from a macro with a json object : prepare your json first
 ```
 
 ## User Define Function
-
+* in libRQII function are defined in eventHandler/onCampaignLoad
