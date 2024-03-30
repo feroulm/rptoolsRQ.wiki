@@ -103,3 +103,31 @@ Example, we want to reopen / refresh the combat action window on all Player & GM
 
 Could also be used insed a broadcast macro (not sure when it is useful...) : 
 * [h: broadcast(execLink(lnkTxt,0,"all"))]
+
+### Relaucnh a macro on event onChangeSlection
+The below example will:
+
+ - 1) open a dialog window when you click on a token (or several if you have selected several token) and display the token name
+ - 2) then if you select another token, the event onChange we be triggere and the mcaro will be executed again and a new windows will be opened
+
+```
+[h: link = macroLinkText("openSheetTest@Lib:RQII", "none")]
+[h: tokenId = getSelected()]
+[h: dialogName = "Sheet"+tokenId]
+
+[h, if(listCount(tokenId) != 1): abort(0)]
+
+[dialog5(dialogName,"width=888; height=830; temporary=1"): {
+  <html>
+    <head>
+      <link rel="onChangeSelection" type="macro" href="[r:link]">
+      <link rel="stylesheet" type="text/css" href="pureCss@Lib:RQII">
+      <link rel="stylesheet" type="text/css" href="rqCss@Lib:RQII">
+      <title>[r: getName(tokenId)]</title>
+    </head>
+    <body>
+	  [r: getName(tokenId)]
+    </body>
+</html>
+}]
+```
