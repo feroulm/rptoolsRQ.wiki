@@ -7,9 +7,20 @@
 ### Abort a macro with a message
 Use assert, abort(0) is to abort silently with no message. Abort is done if the assert condition is false.
 ```
-[h: msgAbovePool = strformat("You cannot regain more pts than %{origTmp} , otherwise you go beyond the original pool...nice try :)")]
-
+[h: msgPoolEmpty = strformat("You cannot regain more pts than %{origTmp} , otherwise you go beyond the original pool...nice try :)")]
 [h: assert((newPoolPts >= 0),msgPoolEmpty,0)]
+```
+
+Automatic asset with a condition that is always true (to be used in an if block)
+
+```
+[r, if(json.isEmpty(arguments)), code: {
+  [assert(0,"<i>sheetView::openSheet</i> : no arguments, this macro can't be called without mandatory parameters",0)]
+ };{
+  [h: tokenId = json.get(arguments,"tokenId")]
+  [h: tab = json.get(arguments,"tab")]
+  [h, if(tab == "") : tab = "main"]
+}]
 ```
 ### Test for empty / null value
 
