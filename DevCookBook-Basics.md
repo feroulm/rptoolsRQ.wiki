@@ -20,6 +20,16 @@
   * `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))` will not work, in that case use the "normal" if.
 
 Condition operator are defined here : https://wiki.rptools.info/index.php/Macros:Branching_and_Looping
+
+Exemple : 
+
+```
+[r, if(isNPC(tokenId) && !isGM()), code: {
+  [r, macro("viewWoundOnly@Lib:RQII"): macroParam]
+};{
+  [r, macro("viewCurrentAPHP@Lib:RQII"): macroParam]
+}]
+```
 ### Macro with param
 
 _Reminder _: you can erefence a macro on different location : 
