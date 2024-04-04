@@ -30,6 +30,11 @@ Exemple :
   [r, macro("viewCurrentAPHP@Lib:RQII"): macroParam]
 }]
 ```
+A noter attention avec assert il faut inverser la condition :
+```
+[h: assert((!isNPC(tokenId) || isGM()),"<i>sheetView::openSheet</i> : you can view an NPC sheet",0)]
+```
+
 ### Macro with param
 
 _Reminder _: you can erefence a macro on different location : 
