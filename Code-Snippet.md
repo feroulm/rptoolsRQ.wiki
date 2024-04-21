@@ -142,3 +142,14 @@ The below example will:
 </html>
 }]
 ```
+#### Foreach with an internal if and without a comma in the output
+- Trick is to set the _output_separator_ to ""
+```
+[r, FOREACH(logger, loggers,""), CODE: {
+    [h: lname = json.get(logger,"name")]
+    [h: llevel = json.get(logger,"level")]
+    [r, if(llevel != "INFO"), code:{
+    	[r: lname] : [r: llevel]<br>
+    };{}]
+}]
+```
