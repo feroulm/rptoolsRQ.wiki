@@ -106,5 +106,21 @@ Call from a macro with a json object : prepare your json first
 }]
 ```
 
-## User Define Function
+### User Define Function
 * in libRQII function are defined in eventHandler/onCampaignLoad
+
+### Debug / log 
+* best practice for macro : 
+ * set log-level to FATAL using _GM/zzLogging/NO Logging_ macro. (this to minimise the number of msg in the console log...)
+ * set only macro logging to debug using _GM/zzLogging/Macro Logging_ macro.
+
+In the macro code, use *log.debug* function and *strformat" for your message.
+- Note : use assert if you want to stop your macro and display the logs msg also in the chat log window
+
+```
+[h, if(cLogTokenId == "none" && action != "reset"), code:{
+	[h: logMsg = strformat("<i>combatAction::updateGlobalCombat</i> : there is no current combat token (cLogTokenId=%{cLogTokenId}). Create a combat first")]
+  [h: log.debug(logMsg)]
+	[assert(0,logMsg,0)]
+};{}]
+```
