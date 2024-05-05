@@ -51,7 +51,9 @@ Then on Inyanga :
   - ex. for a folder : git mv libRQII/monsterSheet/ zArchive/libRQII/
 
 ### Notepad++ ###
-Set up specific UDL for rptools macro : Language > User Defined Language > Define your language Then import : rpToolsMacroUDL.xml
+- Set up specific UDL for rptools macro : *Language* > *User Defined Languag*e > *Define your language* Then *import* : *rpToolsMacroUDL.xml*
+- Use two *space* instead of *tab* : *Settings" > "Preferences* > *Language* : *Tab size* = 2 and tick *Replace by space*
+  - to convert tab to space in an existing file : *Edit* > *Blank Operations* > *TAB to Space*
 
 ### Mermaid diag
 * Macro flow are described using mermaid diagram (https://mermaid-js.github.io/mermaid-live-editor/) with the following convention
