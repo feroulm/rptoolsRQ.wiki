@@ -4,6 +4,7 @@
   [h: res = input("junk|This will reset all CA value, cycle & mr Nb and reroll initiative. Are you sure?  Click OK to confirm.|ignored|LABEL|SPAN=true")]
   [h: abort(res)]
 ```
+
 ### Abort a macro with a message
 Use assert, abort(0) is to abort silently with no message. Abort is done if the assert condition is false.
 ```
@@ -11,7 +12,15 @@ Use assert, abort(0) is to abort silently with no message. Abort is done if the 
 [h: assert((newPoolPts >= 0),msgPoolEmpty,0)]
 ```
 
-Automatic asset with a condition that is always true (to be used in an if block)
+**Abort and jsut display a window with a msg**
+--> abort wether you clic on ok or cancel (because we force to 0)
+```
+[h: msgAssert = strformat("Tsss, you can't have more MP than your base value (%{baseMP}), nice try ;) !")]
+[h: res = input("junk|"+msgAssert+"|ignored|LABEL|SPAN=true")]
+[h: abort(0)]
+```
+
+#### Automatic assert with a condition that is always true (to be used in an if block)
 
 ```
 [r, if(json.isEmpty(arguments)), code: {
