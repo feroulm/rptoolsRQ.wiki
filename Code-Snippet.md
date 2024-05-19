@@ -4,6 +4,13 @@
   [h: res = input("junk|This will reset all CA value, cycle & mr Nb and reroll initiative. Are you sure?  Click OK to confirm.|ignored|LABEL|SPAN=true")]
   [h: abort(res)]
 ```
+Other exemple with html formatting:  
+
+```
+[h: patchLog = "Patching <i>combatStatus</i> properties for <b>"+getName(tokenId)+ "</b> from <i>"+currentVersion+"</i> to <b>"+patchVersionTag+"</b>"]
+[h: res = input("junk|<html>"+patchLog+". <br>This will reset all token value. <br>Are you sure?  Click OK to confirm.</html>|ignored|LABEL|SPAN=true")]
+[h: abort(res)]
+```
 
 ### Abort a macro with a message
 Use assert, abort(0) is to abort silently with no message. Abort is done if the assert condition is false.
