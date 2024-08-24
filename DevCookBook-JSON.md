@@ -4,6 +4,15 @@ _Example de code / pratique_
 
 ## Exemple de code
 
+### Test for an empty object and set a default value
+
+```
+[h: unarmedValue = json.get(aSkills,"Unarmed")]
+[h, if(json.isEmpty(unarmedValue)), code:{
+  [h: unarmedValue = json.set("{}", "current", 0)]
+};{}]
+```
+
 ### Play with JSON path
 
 ```
