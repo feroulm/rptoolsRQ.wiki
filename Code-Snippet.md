@@ -1,3 +1,8 @@
+### Debug a param even in a function
+Add a window...it will halt the flow and you can show the param
+```
+[h: res = input("junk|tLogTokenId in addCombat :"+tLogTokenId+"|ignored|LABEL|SPAN=true")]
+```
 ### Confirm window before a messy action
 
 ```
