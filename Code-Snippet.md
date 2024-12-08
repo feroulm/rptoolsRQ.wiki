@@ -23,7 +23,13 @@ Use assert, abort(0) is to abort silently with no message. Abort is done if the 
 [h: msgPoolEmpty = strformat("You cannot regain more pts than %{origTmp} , otherwise you go beyond the original pool...nice try :)")]
 [h: assert((newPoolPts >= 0),msgPoolEmpty,0)]
 ```
+other example - test token type
 
+```
+[h: tokenType = getPropertyType(tokenId)] 
+[h: msgWrongTokenType = strformat("Token must be of type RQ_Human to be added to a combat")]
+[h: assert((tokenType == "RQ_Human"),msgWrongTokenType,0)]
+```
 **Abort and jsut display a window with a msg**
  --> abort wether you clic on ok or cancel (because we force to 0)
 ```
