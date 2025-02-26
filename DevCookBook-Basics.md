@@ -27,7 +27,7 @@ Condition operator are defined here : https://wiki.rptools.info/index.php/Macros
 Exemple of _if (rolloption)_ : 
 ```
 [h, if(tokenId == ""): msg2 = "tokenId is empty "; param1 = "tokenId = "+tokenId+"<br>"]
-[h, if(tokenId == "" || tokenId == "" ): msg2 = "tokenId is empty "; param1 = "tokenId = "+tokenId+"<br>"]
+[h, if(tokenId == "" || tokenId == 0 ): msg2 = "tokenId is empty or equal to 0"; param1 = "tokenId = "+tokenId+"<br>"]
 ```
 
 Exemple of _if (rolloption)_ with nested code: 
