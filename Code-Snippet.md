@@ -88,6 +88,25 @@ Warning if the object is not a json, json empty will still return empty.
 [h:macro.return=msg +"<br>"+param]
 ```
 
+Note that thee 
+[h: tokenId = json.get(arguments, "tokenId")]
+
+Its the same test if the key exist in in the json objet and its value is null or if the key doesn't exists
+
+```
+Sample macro code to test key empty values in a json object
+[h: argument1 = '{"tokenId":"","tokenMap":"_Main_AE","desc":"Clothes & fur"}']
+[h: argument2 = '{"tokenMap":"_Main_AE","desc":"Clothes & fur"}']
+
+[h: tokenId1 = json.get(argument1, "tokenId")]
+[h, if(tokenId1 == ""): msg1 = "tokenId1 is empty "]
+[h: tokenId2 = json.get(argument2, "tokenId")]
+[h, if(tokenId2 == ""): msg2 = "tokenId2 is empty "]
+
+- [r: msg1]<br>
+- [r: msg2]
+```
+
 ### Get tokenID from a param or use selected Token
 Useful to open a window either from the token itself or through anther window using the tokenID.
 
