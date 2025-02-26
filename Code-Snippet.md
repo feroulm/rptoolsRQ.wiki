@@ -196,3 +196,10 @@ The below example will:
     };{}]
 }]
 ```
+### String - Diasply line feed in json object into html
+
+Use a replace function on the json string : 
+Exemple : 
+```
+[r: replace(holdEquipment,"\\\n","<br>")]
+```
