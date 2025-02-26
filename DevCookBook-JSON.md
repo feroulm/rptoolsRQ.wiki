@@ -4,6 +4,13 @@ _Example de code / pratique_
 
 ## Exemple de code
 
+### Create a json object
+
+```
+[h: armorPenalty = '{"base":0,"current":0,"desc":"Clothes & fur"}']
+[h: armorPenalty = json.set("{}", "base", 0, "current", 0, "desc", "Clothes & fur")]
+```
+
 ### Test for an empty object and set a default value
 
 ```
