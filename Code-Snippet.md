@@ -88,10 +88,7 @@ Warning if the object is not a json, json empty will still return empty.
 [h:macro.return=msg +"<br>"+param]
 ```
 
-Note that thee 
-[h: tokenId = json.get(arguments, "tokenId")]
-
-Its the same test if the key exist in in the json objet and its value is null or if the key doesn't exists
+Note that it is the same test if the key exists in in the json objet and its value is null or if the key doesn't exists.
 
 ```
 Sample macro code to test key empty values in a json object
