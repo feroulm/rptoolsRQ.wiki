@@ -20,11 +20,17 @@
 ```
 * Be careful the if (roll option) has a constraint regarding nested condition : 
   * `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))` will not work, in that case use the "normal" if.
+  * but simple condition like `[property = if(variable > 0 && variable < 20, 1, 0)]` will work.
 
 Condition operator are defined here : https://wiki.rptools.info/index.php/Macros:Branching_and_Looping
 
-Exemple : 
+Exemple of _if (rolloption)_ : 
+```
+[h, if(tokenId == ""): msg2 = "tokenId is empty "; param1 = "tokenId = "+tokenId+"<br>"]
+[h, if(tokenId == "" || tokenId == "" ): msg2 = "tokenId is empty "; param1 = "tokenId = "+tokenId+"<br>"]
+```
 
+Exemple of _if (rolloption)_ with nested code: 
 ```
 [r, if(isNPC(tokenId) && !isGM()), code: {
   [r, macro("viewWoundOnly@Lib:RQII"): macroParam]
