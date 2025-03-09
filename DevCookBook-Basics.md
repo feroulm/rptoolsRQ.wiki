@@ -91,7 +91,11 @@ Call from a macro with a json object : prepare your json first
 [h:skillVariables = json.set("{}", "statName", statName, "skillLevel", skillLevel)]
 [h,macro("yourmacro@this"): skillVariables ]
 ```
-
+#### Merging Param
+```
+[h: macroParam = json.set("{}", "cLogTokenId", cLogTokenId)]
+[h: macroParam = json.merge(macroParam,getInitiativeList())]
+```
 ### Event Handler
 
 #### Show an input to cancel a move to next token
