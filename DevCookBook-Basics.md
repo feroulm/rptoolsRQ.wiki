@@ -12,7 +12,7 @@
 ### Conditions
 
 * Two kind of if : 
- * normal : `if(condition, trueExpr, falseExpr)`
+ * normal : `if(condition, trueExpr, falseExpr)` : ne permet pas du nested code...
  * if (roll option) : 
 ```
 [if(condition): true_body]
@@ -21,6 +21,21 @@
 * Be careful the if (roll option) has a constraint regarding nested condition : 
   * `(((a =="tst")&&(b != 0))||((a == "tst2")&&(c = 0)))` will not work, in that case use the "normal" if.
   * but simple condition like `[property = if(variable > 0 && variable < 20, 1, 0)]` will work.
+
+**Thing you sometimes need to do to overcome this limit**
+Prepare your cond varibalefirst to limit the number of ().
+
+```
+  [h: existCond = true]
+  [h: tokenExist = json.path.read(tokens, "[?(@.tokenId == '"+tokenId+"')]")]
+  [h, if(json.isEmpty(tokenExist)) : existCond = false]
+
+  [h, if((tokenType != "RQ_Human")&&(tokenType != "RQ_Monster")||(existCond == true)), code: {  
+        [h: "<!-- Wrong token type or exist already in the pursuit : do not add -->"]
+  };{
+     do something
+  }]
+```
 
 Condition operator are defined here : https://wiki.rptools.info/index.php/Macros:Branching_and_Looping
 
