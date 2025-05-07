@@ -10,7 +10,8 @@ _Example de code / pratique_
 [h: armorPenalty = '{"base":0,"current":0,"desc":"Clothes & fur"}']
 [h: armorPenalty = json.set("{}", "base", 0, "current", 0, "desc", "Clothes & fur")]
 ```
-Create an empty arry : ```[h: emptyArray = "[]"]```
+Create an empty array : ```[h: emptyArray = "[]"]```
+
 Reset an array inside un json Object : 
 ```
 [h: combatStatusProp = getProperty("combatStatus",thugTokenId)]
