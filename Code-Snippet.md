@@ -203,3 +203,23 @@ Exemple :
 ```
 [r: replace(holdEquipment,"\\\n","<br>")]
 ```
+
+## Input Form
+
+### A select from a json Arry and some radio button
+
+```
+[h: opponentArray = '[]']
+    [h: selectOpponent = '[]']
+    [r, foreach(item, weaponReach, ""), code: {
+      [h: oppTokenId = json.get(item,"tokenId")]
+      [h: oppTokenName = getName(oppTokenId)]
+      [h: opponentArray = json.append(opponentArray, oppTokenId)]
+      [h: selectOpponent = json.append(selectOpponent, oppTokenName)]
+    }]
+    
+    [h: inputStr = strformat("tip|Select an opponent and the change Reach action:)||LABEL|SPAN=TRUE")]
+    [h: inputStr = json.append(inputStr, strformat("oppIdx|"+selectOpponent+"|Engaged opponents|LIST|VALUE=NUMBER DELIMITER=JSON"))]
+    [h: inputStr = json.append(inputStr, strformat("changeReach|closing,outranging,outmanoeuvring,engaged|<html>Change reach :</html>|RADIO|VALUE=STRING ORIENT=V SELECT=0"))]
+    [h: abort(input(json.toList(inputStr,"##")))] 
+```
